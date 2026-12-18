@@ -1,0 +1,106 @@
+/* additions to styles/style.css that only the SPA needs */
+.loading-note { color: var(--text-muted); padding: 1rem 0; }
+
+/* the first-run setup */
+.setup-page { max-width: 560px; margin: 24px auto; }
+.note-saved { color: var(--accent); font-size: 0.9rem; margin: 0 0 12px; }
+.folder-bar { display: flex; gap: 8px; }
+.folder-bar input { flex: 1; min-width: 0; }
+.folder-bar button { margin: 0; width: auto; white-space: nowrap; }
+.folder-picker { background: var(--bg-alt); margin: 4px 0 0; }
+.folder-current { display: flex; align-items: center; gap: 8px; margin: 10px 0 6px; font-size: 0.85rem; word-break: break-all; }
+.folder-current button { margin: 0; width: auto; flex: none; white-space: nowrap; padding: 2px 10px; }
+.folder-list { list-style: none; margin: 0 0 10px; padding: 6px 10px; max-height: 260px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+.folder-list li { padding: 2px 0; }
+.folder-list li.muted-xs::before { content: none; }
+.folder-list li::before { content: "\1F4C1\00a0"; }
+.folder-choose { display: flex; align-items: center; gap: 12px; }
+.folder-choose button { margin: 0; }
+.folder-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+.folder-actions button { margin: 0; }
+
+/* the upload form: groups of fields in two columns, as wide as the dashboard (.dash-page) */
+.upload-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.upload-col { display: flex; flex-direction: column; min-width: 0; }
+.upload-col .card h2 { margin: 0 0 12px; font-size: 1rem; }
+.upload-actions { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+.upload-actions button { min-width: 200px; }
+.plain-fieldset { border: 0; margin: 0 0 8px; padding: 0; min-width: 0; }
+.plain-fieldset:disabled { opacity: 0.5; }
+.baseline-sub { margin: 4px 0 10px 26px; }
+.baseline-sub .field { margin-bottom: 8px; }
+@media (max-width: 900px) { .upload-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* the plate picker of the upload form: a card per plate with its layout in miniature */
+.pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.pp-card { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 8px 8px 9px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg);
+  cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease; }
+.pp-card input { position: absolute; opacity: 0; pointer-events: none; }
+.pp-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); border-color: var(--accent); }
+.pp-card:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pp-card.selected { border-color: var(--accent); background: var(--accent-bg); box-shadow: 0 0 0 1px var(--accent); }
+.pp-mini { width: 100%; height: auto; display: block; }
+.pp-well { fill: var(--border); transform-box: fill-box; transform-origin: center; transition: transform 0.3s ease; }
+.pp-construct { fill: color-mix(in srgb, var(--organism-color) 55%, var(--bg)); }
+.pp-wt_control { fill: var(--accent); }
+.pp-path_control { fill: #ecd993; }
+.pp-blank, .pp-other, .pp-unmeasured { fill: var(--border); }
+.pp-missing { fill: none; stroke: var(--border); stroke-width: 0.6; stroke-dasharray: 1.2 1.2; }
+.pp-card.selected .pp-well { animation: pp-ripple 1s ease both; animation-delay: calc(var(--c) * 50ms); }
+@keyframes pp-ripple { 0% { transform: scale(1); } 40% { transform: scale(1.7); } 100% { transform: scale(1); } }
+.pp-name { font-weight: 600; font-size: 0.9rem; line-height: 1.25; }
+.pp-meta { color: var(--text-muted); font-size: 0.75rem; }
+.pp-check { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.75rem; line-height: 20px; text-align: center;
+  transform: scale(0); transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.pp-card.selected .pp-check { transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { .pp-card, .pp-well, .pp-check { transition: none; } .pp-card.selected .pp-well { animation: none; } }
+
+/* the plate list: a tile per plate with its layout in miniature (the miniature's styles are the .pp-* ones above) */
+.plates-page { max-width: 1100px; margin: 0 auto; }
+.plates-page.plates-wide { max-width: none; }
+.plates-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.plate-tile { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: inherit; text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.plate-tile:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1); border-color: var(--accent); }
+.plate-tile:hover .pp-well { transform: scale(1.12); }
+.plate-tile:hover .pp-well { animation: pp-ripple 1s ease both; animation-delay: calc(var(--c) * 50ms); }
+.plate-tile h2 { margin: 4px 0 0; font-size: 1.05rem; }
+@media (prefers-reduced-motion: reduce) { .plate-tile, .plate-tile .pp-well { transition: none; animation: none !important; } }
+
+/* a miniature whose wells stay still (animate={false}): no bulge, no ripple */
+.pp-mini.pp-still .pp-well { transition: none; transform: none !important; animation: none !important; }
+
+/* plate colours: a dot in front of a plate's name, a badge with its label, the stripe on the plate cards and the colour field of the plate forms */
+.plate-dot { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.4em; border-radius: 50%; vertical-align: baseline; flex: none; }
+.plate-badge { display: inline-block; min-width: 1.7em; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; text-align: center; }
+.plate-tile, .pp-card { border-top: 4px solid var(--plate-color, var(--border)); }
+.plate-tile:hover, .pp-card:hover { border-top-color: var(--plate-color, var(--accent)); }
+.pp-card.selected { border-top-color: var(--plate-color, var(--accent)); }
+.color-field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.color-field input[type="color"] { width: 2.4rem; height: 2rem; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: none; cursor: pointer; }
+.plate-swatch { width: 1.4rem; height: 1.4rem; margin: 0; padding: 0; border: 2px solid var(--bg); border-radius: 50%; box-shadow: 0 0 0 1px var(--border); cursor: pointer; }
+.plate-swatch.selected { box-shadow: 0 0 0 2px var(--text); }
+
+/* the checkbox component (components/Checkbox.tsx) and a stack of them in a form */
+.cb { position: relative; display: flex; align-items: flex-start; gap: 10px; cursor: pointer; user-select: none; }
+.cb.disabled { cursor: not-allowed; opacity: 0.55; }
+.cb-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.cb-box { flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border: 1.5px solid #b4bbc2; border-radius: 6px; background: var(--bg); color: #fff; transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+.cb:not(.disabled):hover .cb-box { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
+.cb-input:checked + .cb-box { background: var(--accent); border-color: var(--accent); }
+.cb-input:focus-visible + .cb-box { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cb-box svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14; stroke-dashoffset: 14; transition: stroke-dashoffset 0.22s ease 0.04s; }
+.cb-input:checked + .cb-box svg { stroke-dashoffset: 0; }
+.cb-text { display: flex; flex-direction: column; gap: 1px; }
+.cb-label { color: var(--text); line-height: 1.35; }
+.cb-hint { color: var(--text-muted); font-size: 0.8rem; line-height: 1.35; }
+.cb-group { display: flex; flex-direction: column; gap: 12px; margin: 16px 0 20px; }
+@media (prefers-reduced-motion: reduce) { .cb-box, .cb-box svg { transition: none; } }
+
+/* the plate list: the switch between the cards and the table, and the layout column of the table */
+.view-toggle { display: inline-flex; margin-left: auto; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.view-toggle button { margin: 0; border: 0; border-radius: 0; background: var(--bg); color: var(--text-muted); padding: 6px 14px; }
+.view-toggle button + button { border-left: 1px solid var(--border); }
+.view-toggle button.on { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+.col-plate-mini { width: 120px; }
+.plate-mini-cell { width: 96px; }

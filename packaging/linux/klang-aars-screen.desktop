@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KLang aaRS Screen
+GenericName=aaRS screening
+Comment=Screening of aminoacyl-tRNA synthetases against substrates
+Exec=@EXEC@
+Icon=@ICON@
+Terminal=true
+Categories=Science;Education;
+StartupNotify=false

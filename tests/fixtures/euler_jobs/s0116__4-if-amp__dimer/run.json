@@ -1,0 +1,73 @@
+{
+  "kind": "euler-job",
+  "schema": 2,
+  "id": "s0116__4-if-amp__dimer",
+  "status": "prepared",
+  "created_at": "2026-11-19T14:04:08",
+  "selection": {
+    "selector": "tested",
+    "reason": "tested: 1 run(s), best relative to WT 0.011"
+  },
+  "synthetase_id": 116,
+  "synthetase_name": "S0116",
+  "substrate_id": 47,
+  "substrate_name": "4-IF",
+  "smiles": "C1=CC(=CC=C1C[C@@H](C(=O)O)N)I",
+  "substrate_form": "amp",
+  "ligand_smiles": "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)([O-])OC(=O)[C@@H]([NH3+])Cc2ccc(I)cc2)[C@@H](O)[C@H]1O",
+  "ligand_smiles_by_chain": {
+    "E": "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)([O-])OC(=O)[C@@H]([NH3+])Cc2ccc(I)cc2)[C@@H](O)[C@H]1O",
+    "F": "c1(N)ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)([O-])OC(=O)[C@@H]([NH3+])Cc2ccc(I)cc2)[C@@H](O)[C@H]1O"
+  },
+  "sequence_origin": "plasmid_map",
+  "sequence_length": 419,
+  "sequence_tags_removed": null,
+  "sequence_sha256": "44c527fbfe05d69a",
+  "trna_id": 1,
+  "trna_source": "primary reporter OA12",
+  "trna_length": 72,
+  "trna_sha256": "a33de1c103bba234",
+  "oligomeric_state": "dimer",
+  "oligomeric_state_recorded": "dimer",
+  "chains": {
+    "protein": [
+      "A",
+      "B"
+    ],
+    "atp": [],
+    "mg": [
+      "C",
+      "D"
+    ],
+    "substrate": [
+      "E",
+      "F"
+    ],
+    "trna": [
+      "G",
+      "H"
+    ]
+  },
+  "predictions": 5,
+  "seeds": [
+    227907843,
+    883757250,
+    1259547160,
+    1500376221,
+    1859557852
+  ],
+  "diffusion_samples": 1,
+  "sampling_steps": 250,
+  "msa": "cached",
+  "msa_file": "msa/44c527fbfe05d69a.csv",
+  "msa_sha256": null,
+  "input_yaml": "s0116__4-if-amp__dimer.yaml",
+  "boltz_args": [
+    "--use_potentials",
+    "--sampling_steps",
+    "250"
+  ],
+  "command_template": "boltz predict s0116__4-if-amp__dimer.yaml --out_dir $SCRATCH/aaRS_screen/s0116__4-if-amp__dimer/seed-<seed> --use_potentials --sampling_steps 250 --seed <seed>",
+  "output_dir": "$SCRATCH/aaRS_screen/s0116__4-if-amp__dimer",
+  "created_with_boltz": "2.2.1"
+}

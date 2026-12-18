@@ -1,0 +1,148 @@
+"""SQLAlchemy models for the PylRS substrate-scope tool, split by topic:
+
+    catalog   references, synthetases (mutations, loop swaps, sequence, groups, intended substrates), substrates
+    master    parent scaffolds, tRNAs, reporter plasmids and the reporters of the wells, the names, suppliers,
+              inventory and literature of a substrate
+    plasmids  plasmid maps (features, primers) and the plasmids of the synthetases
+    settings  the settings that all users of the database share (app_setting)
+    plates    plates and wells (the fixed layout plus the app's roles), plate-reader runs, measurements and reads (app data)
+    boltz     the boltz_* tables: Boltz-2 predictions and the metrics calculated from them (app data)
+
+Everything is importable from ``core.models`` (importing it
+registers all tables on ``Base.metadata``, which Alembic relies on); the relationships refer to each other by class name,
+so all modules have to be loaded.
+"""
+
+from core.db import Base
+from core.models.catalog import (
+    OLIGOMERIC_STATES,
+    Reference,
+    Substrate,
+    SubstrateReference,
+    Synthetase,
+    SynthetaseAlias,
+    SynthetaseDerivedFrom,
+    SynthetaseGroup,
+    SynthetaseGroupMember,
+    SynthetaseIntendedSubstrate,
+    SynthetaseIntendedSubstrateReference,
+    SynthetaseSubstrateActivity,
+    SynthetaseSubstrateActivityMeasurement,
+    SynthetaseLoopReplacement,
+    SynthetaseMutation,
+    SynthetaseReference,
+    SynthetaseSequence,
+)
+from core.models.master import (
+    ParentScaffold,
+    ParentScaffoldReference,
+    ParentScaffoldTrna,
+    PlateWellReporter,
+    PlateWellReporterBox,
+    ReporterPlasmid,
+    ReporterPlasmidAlias,
+    SubstrateAlias,
+    SubstrateCasAlternative,
+    SubstrateInventory,
+    SubstratePylrsSystemReference,
+    SubstrateSupplierOffer,
+    Trna,
+)
+from core.models.plasmids import (
+    Plasmid,
+    PlasmidMap,
+    PlasmidMapFeature,
+    PlasmidMapFeatureQualifier,
+    PlasmidMapFeatureSegment,
+    PlasmidMapPrimer,
+    PlasmidMapPrimerSite,
+    PlasmidMapProperty,
+    SynthetasePlasmidMap,
+)
+from core.models.plates import (
+    Plate,
+    PlateWell,
+    Run,
+    WellMeasurement,
+    WellRead,
+)
+from core.models.boltz import (
+    BoltzAffinity,
+    BoltzCampaign,
+    BoltzChain,
+    BoltzInputSequence,
+    BoltzJob,
+    BoltzMetric,
+    BoltzMsa,
+    BoltzPairMetric,
+    BoltzPairMetricStructure,
+    BoltzPairSummary,
+    BoltzPairSummaryPrediction,
+    BoltzPrediction,
+    BoltzStructure,
+    BoltzStructureMetric,
+)
+from core.models.settings import AppSetting
+
+__all__ = [
+    "AppSetting",
+    "Base",
+    "BoltzAffinity",
+    "BoltzCampaign",
+    "BoltzChain",
+    "BoltzInputSequence",
+    "BoltzJob",
+    "BoltzMetric",
+    "BoltzMsa",
+    "BoltzPairMetric",
+    "BoltzPairMetricStructure",
+    "BoltzPairSummary",
+    "BoltzPairSummaryPrediction",
+    "BoltzPrediction",
+    "BoltzStructure",
+    "BoltzStructureMetric",
+    "OLIGOMERIC_STATES",
+    "ParentScaffold",
+    "ParentScaffoldReference",
+    "ParentScaffoldTrna",
+    "Plasmid",
+    "PlasmidMap",
+    "PlasmidMapFeature",
+    "PlasmidMapFeatureQualifier",
+    "PlasmidMapFeatureSegment",
+    "PlasmidMapPrimer",
+    "PlasmidMapPrimerSite",
+    "PlasmidMapProperty",
+    "Plate",
+    "PlateWell",
+    "PlateWellReporter",
+    "PlateWellReporterBox",
+    "Reference",
+    "ReporterPlasmid",
+    "ReporterPlasmidAlias",
+    "Run",
+    "Substrate",
+    "SubstrateAlias",
+    "SubstrateCasAlternative",
+    "SubstrateInventory",
+    "SubstratePylrsSystemReference",
+    "SubstrateReference",
+    "SubstrateSupplierOffer",
+    "Synthetase",
+    "SynthetaseAlias",
+    "SynthetaseDerivedFrom",
+    "SynthetaseGroup",
+    "SynthetaseGroupMember",
+    "SynthetaseIntendedSubstrate",
+    "SynthetaseIntendedSubstrateReference",
+    "SynthetaseSubstrateActivity",
+    "SynthetaseSubstrateActivityMeasurement",
+    "SynthetaseLoopReplacement",
+    "SynthetaseMutation",
+    "SynthetasePlasmidMap",
+    "SynthetaseReference",
+    "SynthetaseSequence",
+    "Trna",
+    "WellMeasurement",
+    "WellRead",
+]

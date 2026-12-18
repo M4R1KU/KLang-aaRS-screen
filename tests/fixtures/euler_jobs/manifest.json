@@ -1,0 +1,94 @@
+{
+  "schema": 2,
+  "generated_at": "2026-11-19T14:04:09",
+  "settings": {
+    "selector": "tested",
+    "predictions_per_pair": 5,
+    "sampling_steps": 250,
+    "recycling_steps": null,
+    "oligomeric_state": null,
+    "substrate_form": "amp",
+    "missing_msa": "require"
+  },
+  "n_jobs": 6,
+  "jobs": [
+    {
+      "id": "s0116__2-tcok-amp__dimer",
+      "synthetase_id": 116,
+      "substrate_id": 58,
+      "predictions": 5,
+      "seeds": [
+        102784153,
+        145181518,
+        1117686590,
+        1202109010,
+        2057827858
+      ]
+    },
+    {
+      "id": "s0116__4-azf-amp__dimer",
+      "synthetase_id": 116,
+      "substrate_id": 53,
+      "predictions": 5,
+      "seeds": [
+        107843613,
+        270047962,
+        284521579,
+        1601861124,
+        2102161742
+      ]
+    },
+    {
+      "id": "s0116__4-brf-amp__dimer",
+      "synthetase_id": 116,
+      "substrate_id": 49,
+      "predictions": 5,
+      "seeds": [
+        812015736,
+        1308215299,
+        1315920005,
+        1613269347,
+        1625482357
+      ]
+    },
+    {
+      "id": "s0116__4-clf-amp__dimer",
+      "synthetase_id": 116,
+      "substrate_id": 50,
+      "predictions": 5,
+      "seeds": [
+        621479246,
+        1192227927,
+        1592483299,
+        1609007620,
+        1686455406
+      ]
+    },
+    {
+      "id": "s0116__4-if-amp__dimer",
+      "synthetase_id": 116,
+      "substrate_id": 47,
+      "predictions": 5,
+      "seeds": [
+        227907843,
+        883757250,
+        1259547160,
+        1500376221,
+        1859557852
+      ]
+    },
+    {
+      "id": "s0116__4-tcok-amp__dimer",
+      "synthetase_id": 116,
+      "substrate_id": 59,
+      "predictions": 5,
+      "seeds": [
+        506111264,
+        930147772,
+        1327498399,
+        1765624633,
+        1792108638
+      ]
+    }
+  ]
+}

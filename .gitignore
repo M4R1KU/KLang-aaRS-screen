@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+data/
+
+# JetBrains project files
+.idea/
+
+# Inputs
+inputs/
+
+# Boltz-2 and other generated run outputs
+/outputs/
+
+# SolidJS frontend (the build output frontend/dist is covered by dist/ above)
+frontend/node_modules/

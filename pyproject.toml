@@ -1,0 +1,61 @@
+[project]
+name = "pylrs-tool"
+version = "0.1.0"
+description = "Local tool for managing PylRS substrate-scope screening: synthetase/substrate metadata, plate-reader run uploads, and activity analysis."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"  # boltz does not support 3.13 yet
+dependencies = [
+    "alembic>=1.13",
+    "fastapi>=0.115",
+    "numpy>=1.26",
+    "openpyxl>=3.1",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",  # core/boltz/jobs
+    "python-multipart>=0.0.9",
+    "rdkit>=2026.3.6",
+    "reportlab>=5.0.1",
+    "scikit-learn>=1.6.1",  # the atlas (PCA, t-SNE)
+    "scipy>=1.13",  # core/boltz/metrics (KD-trees) and checked against in tests
+    "sqlalchemy>=2.0",
+    "uvicorn[standard]>=0.30",
+    "pywebview>=5.3; sys_platform == 'win32' or sys_platform == 'darwin'",  # the window of the installed app (Edge WebView2 on Windows, WKWebView on macOS); on Linux the app opens in the browser
+]
+
+# What the installed app (packaging/, the Windows installer) leaves out: big packages that only some tasks need. The developer install gets all of them (the `dev` group below).
+[project.optional-dependencies]
+boltz = [
+    "boltz>=2.2.1",  # the MSA cache (scripts/cache_msas.py) and Boltz's own ligand standardizing; brings torch
+    "torch>=2.2",
+]
+metrics = [
+    "biopython>=1.84",  # imported directly by core/boltz/metrics (also comes with boltz)
+    "plip>=3.0",  # protein-ligand interactions (core/boltz/metrics/plip_runner.py); brings its own Open Babel: do not add openbabel-wheel, it overwrites it
+    "posebusters>=0.6.5",
+]
+esmc = [
+    "torch>=2.2",
+    "esm>=3.5.1",
+    "transformers>=5.17.0",
+    "accelerate>=1.16.0",
+    "huggingface-hub>=1.16.1",
+]
+umap = [
+    "umap-learn>=0.5.12",  # the UMAP projection of the atlas page
+]
+
+# Windows: PyPI only ships CPU-only torch, so take the CUDA build from the PyTorch index.
+# (torch must stay a direct dependency above for this source to apply.)
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128", marker = "sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.16.0",
+    "pyinstaller>=6.10",  # packaging/build.ps1 (the installed app)
+    "pylrs-tool[boltz,metrics,esmc,umap]",  # a developer install has everything
+]

@@ -1,0 +1,22 @@
+{
+  "name": "klang-aars-screen-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.5",
+    "molstar": "^5.14.0",
+    "solid-js": "^2.0.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vite-plugin-solid": "^3.0.0-next.27"
+  }
+}
